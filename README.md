@@ -116,7 +116,7 @@ erDiagram
 
 **Trade-off.** The storekeeper sees one more column and has to understand it, so the screen says it in words: "+5 to stock".
 
-## Three bugs
+## Five bugs
 
 **Vendors could open the staff dashboard.** While testing the vendor portal I logged in as a vendor and typed the staff address. It opened. The check only asked "is this user logged in?", and a vendor is. The guard now runs before every staff page and refuses external accounts. A test opens the page as a vendor and expects the refusal.
 
@@ -124,9 +124,15 @@ erDiagram
 
 **PDF headers disappeared, twice.** The first time, the server had the distribution's `wkhtmltopdf`, which ignores Odoo's header and footer files without an error. The patched build fixed it. Weeks later they were gone again: Odoo rewrites its base address when an administrator logs in, I had logged in from a phone, and the PDF tool could no longer reach the header. Freezing that setting (`web.base.url.freeze`) ended it.
 
+**A failed step was half saved.** The pages catch an error and show it as a message, so Odoo saw a request that had worked and saved whatever the step had done up to that point. A vendor who typed a letter instead of a price got an error, and left an empty envelope in the register that could never be opened, which blocked the whole tender. Every step now runs inside a database savepoint: it happens completely or not at all.
+
+**Goods could be handed over twice.** The step that delivers from stock checked whether the items were there, but not whether it had already run. Sending the form again delivered again. The step now checks the request's state, and eight people pressing the button in the same moment move the stock once.
+
 ## How it was checked
 
-* 20 tests run inside Odoo 18 with PostgreSQL. They cover self-approval, roles, the two quantities, direct writes, vendor access and the sealed bids.
+* 54 tests run inside Odoo 18 with PostgreSQL. They cover self-approval, roles, the two quantities, direct writes, vendor access, the sealed bids, half-finished steps and the deadline.
+* The same button pressed by eight sessions at once, and three vendors bidding in the same moment, on a running server.
+* 1,800 form submissions with hostile values. No crash, and nothing half saved.
 * The demo video is one real run through the browser with six staff accounts and three vendor accounts. Waiting time and repeated steps are cut out.
 
 Commands and results are in [docs/VERIFICATION.md](docs/VERIFICATION.md).
@@ -134,7 +140,7 @@ Commands and results are in [docs/VERIFICATION.md](docs/VERIFICATION.md).
 ## Known limitations
 
 * The server has to be trusted at three moments: while the committee sets its passphrases, when a bid arrives, and during the opening session. Someone who can read its database or change its code at those moments could learn the key or an amount. Encrypting in each person's browser would close that gap.
-* The bid deadline is shown to vendors, but closing the bidding is a manual step.
+* Online bids stop at the deadline by themselves, but closing the register is a manual step.
 * An inventory manager or administrator can still edit records in Odoo's back office, outside the portal.
 * It has no load tests, so I make no claim about large data.
 
