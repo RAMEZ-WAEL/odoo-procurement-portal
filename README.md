@@ -148,9 +148,6 @@ Commands and results are in [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 I decided what the workflow should do, tested it in the browser with a separate account for each role, and set up and ran the Linux server, the database and the deployments for my test installation. The private repository has 61 commits from July to September 2026, 58 of them mine.
 
-## How this was built
-
-
 ## Copyright
 
 Copyright (c) 2026 Ramez Wael. All rights reserved. This page is published for viewing only. No permission is given to copy, reuse or redistribute the project, its design or its media.
