@@ -146,8 +146,10 @@ Commands and results are in [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 ## My role
 
+The project began as a university assignment and continued as my personal project. It has run on a test installation only and was never used in operation.
+
 I decided what the workflow should do, tested it in the browser with a separate account for each role, and set up and ran the Linux server, the database and the deployments for my test installation. The private repository has 61 commits from July to September 2026, 58 of them mine.
 
 ## Copyright
 
-Copyright (c) 2026 Ramez Wael. All rights reserved. This page is published for viewing only. No permission is given to copy, reuse or redistribute the project, its design or its media.
+Copyright (c) 2026 Ramez Wael. All rights reserved for the text, images and video in this repository. They are published for viewing only. The source code of the module is private, is not part of this repository and has its own licence.
