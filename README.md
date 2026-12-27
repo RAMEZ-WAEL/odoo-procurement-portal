@@ -150,4 +150,4 @@ I decided what the workflow should do, tested it in the browser with a separate 
 
 ## Copyright
 
-Copyright (c) 2026 Ramez Wael. All rights reserved. This page is published for viewing only. No permission is given to copy, reuse or redistribute the project, its design or its media.
+Copyright (c) 2026 Ramez Wael. All rights reserved for the text, images and video in this repository. They are published for viewing only. The source code of the module is private, is not part of this repository and has its own licence.
